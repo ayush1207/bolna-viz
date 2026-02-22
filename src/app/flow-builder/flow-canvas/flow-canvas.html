@@ -1,0 +1,19 @@
+<!-- inside flow-canvas.component.html -->
+
+@for (edge of edges(); track edge.id) {
+  <f-connection
+    [fOutputId]="edge.outputId"
+    [fInputId]="edge.inputId"
+    fType="bezier">
+
+    <!-- Label sits at the midpoint of the curve -->
+    <app-flow-edge-label
+      fConnectionContent
+      [position]="0.5"
+      [edge]="edge"
+      (edgeDeleted)="onEdgeDeleted($event)"
+      (conditionChanged)="onConditionChanged($event)">
+    </app-flow-edge-label>
+
+  </f-connection>
+}

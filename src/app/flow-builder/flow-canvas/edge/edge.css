@@ -1,0 +1,87 @@
+
+:host {
+  pointer-events: all;
+}
+
+.edge-label-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.edge-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #1e1e2e;
+  border: 1px solid #3a3a5c;
+  border-radius: 20px;
+  padding: 3px 10px 3px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s, background 0.15s;
+  max-width: 160px;
+
+  &:hover {
+    background: #2a2a3e;
+    border-color: #7c7cff;
+
+    .delete-edge-btn {
+      opacity: 1;
+    }
+  }
+}
+
+.condition-text {
+  font-size: 11px;
+  font-weight: 500;
+  color: #cdd6f4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 110px;
+}
+
+.condition-placeholder {
+  font-size: 11px;
+  color: #45475a;
+  font-style: italic;
+}
+
+.delete-edge-btn {
+  background: transparent;
+  border: none;
+  color: #6c7086;
+  font-size: 10px;
+  cursor: pointer;
+  padding: 0 2px;
+  opacity: 0;
+  transition: opacity 0.1s, color 0.1s;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+
+  &:hover {
+    color: #f38ba8;
+  }
+}
+
+.edge-edit {
+  display: flex;
+  align-items: center;
+}
+
+.condition-input {
+  width: 140px;
+  background: #181825;
+  border: 1px solid #7c7cff;
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 11px;
+  color: #cdd6f4;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(124, 124, 255, 0.15);
+
+  &::placeholder {
+    color: #45475a;
+  }
+}

@@ -1,0 +1,66 @@
+<!-- flow-builder.component.html -->
+
+<div class="builder-shell">
+
+  <!-- ── TOP TOOLBAR ──────────────────────────────────── -->
+  <app-toolbar
+    [nodeCount]="flow.nodes().length"
+    [hasErrors]="flow.validationErrors().length > 0"
+    (addNode)="onAddNode()"
+    (reset)="onReset()"
+    (import)="onImport($event)"
+    (download)="onDownload()" />
+
+  <!-- ── MAIN AREA ────────────────────────────────────── -->
+  <div class="builder-main">
+
+    <!-- Canvas takes all remaining space -->
+    <div class="canvas-area">
+
+      <!-- Validation warning bar -->
+      @if (flow.validationErrors().length > 0) {
+        <div class="validation-bar">
+          @for (err of flow.validationErrors(); track err) {
+            <span class="validation-chip">⚠ {{ err }}</span>
+          }
+        </div>
+      }
+
+      <app-flow-canvas
+        [nodes]="flow.nodes()"
+        [edges]="flow.edges()"
+        [selectedNodeId]="flow.selectedNodeId()"
+        (nodeSelected)="onNodeSelected($event)"
+        (nodeDeleted)="onNodeDeleted($event)"
+        (nodeMoved)="onNodeMoved($event)"
+        (startNodeChanged)="onStartNodeChanged($event)"
+        (edgeCreated)="onEdgeCreated($event)"
+        (edgeDeleted)="onEdgeDeleted($event)"
+        (conditionChanged)="onConditionChanged($event)" />
+    </div>
+
+    <!-- Right panel: sidebar + json preview stacked -->
+    <div class="right-panel" [class.collapsed]="!flow.selectedNodeId()">
+
+      <!-- Node editor — only when a node is selected -->
+      @if (flow.selectedNode()) {
+        <app-node-sidebar
+          [node]="flow.selectedNode()!"
+          [allNodes]="flow.nodes()"
+          [edges]="flow.edges()"
+          (nodeChanged)="flow.updateNode($event.id, $event)"
+          (edgeDeleted)="onEdgeDeleted($event)"
+          (conditionChanged)="onConditionChanged($event)"
+          (setAsStart)="onStartNodeChanged($event)"
+          (close)="onNodeSelected('')" />
+      }
+
+      <!-- JSON Preview always visible in right panel -->
+      <app-json-preview
+        [json]="flow.exportJson()"
+        [errors]="flow.validationErrors()" />
+
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,51 @@
+/* <div
+  class="node-card"
+  [class.is-start]="node().isStart"
+  [class.is-selected]="isSelected()"
+  [class.has-error]="hasError()"
+  (click)="nodeClicked.emit(node())">
+
+  <!-- ── START badge ─────────────────────────────── -->
+  @if (node().isStart) {
+    <div class="start-badge">
+      <span class="start-dot"></span>
+      START
+    </div>
+  }
+
+  <!-- ── Top action bar ──────────────────────────── -->
+  <div class="node-actions" fDragBlocker>
+    @if (!node().isStart) {
+      <button
+        class="action-btn set-start-btn"
+        title="Set as start node"
+        (click)="setAsStart.emit(node().id); $event.stopPropagation()">
+        ⚑
+      </button>
+    }
+    <button
+      class="action-btn delete-btn"
+      title="Delete node"
+      (click)="nodeDeleted.emit(node().id); $event.stopPropagation()">
+      ✕
+    </button>
+  </div>
+
+  <!-- ── Node body ───────────────────────────────── -->
+  <div class="node-body">
+    <div class="node-id">{{ node().id }}</div>
+    <div class="node-label">{{ node().label }}</div>
+
+    @if (node().description) {
+      <div class="node-description">{{ node().description }}</div>
+    } @else {
+      <div class="node-description missing">No description</div>
+    }
+  </div>
+
+  <!-- ── Validation error indicator ─────────────── -->
+  @if (hasError()) {
+    <div class="error-bar">⚠ Incomplete</div>
+  }
+
+</div> */

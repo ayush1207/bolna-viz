@@ -1,0 +1,42 @@
+<!-- flow-edge-label.component.html -->
+
+<div class="edge-label-wrapper" [class.is-editing]="isEditing()">
+
+  <!-- ── VIEW MODE ─────────────────────────────────── -->
+  @if (!isEditing()) {
+    <div class="edge-label" (click)="startEdit($event)">
+
+      <!-- condition text or placeholder -->
+      @if (edge().condition) {
+        <span class="condition-text">{{ edge().condition }}</span>
+      } @else {
+        <span class="condition-placeholder">+ condition</span>
+      }
+
+      <!-- delete button, shown on hover -->
+      <button
+        class="delete-edge-btn"
+        title="Remove edge"
+        (click)="deleteEdge($event)">
+        ✕
+      </button>
+
+    </div>
+  }
+
+  <!-- ── EDIT MODE ─────────────────────────────────── -->
+  @if (isEditing()) {
+    <div class="edge-edit">
+      <input
+        class="condition-input"
+        type="text"
+        [ngModel]="editValue()"
+        (ngModelChange)="editValue.set($event)"
+        (keydown)="onKeydown($event)"
+        (blur)="confirmEdit()"
+        placeholder="Enter condition..."
+        autofocus />
+    </div>
+  }
+
+</div>
